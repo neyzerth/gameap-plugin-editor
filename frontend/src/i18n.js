@@ -27,6 +27,19 @@ export const DICT = {
         loading: 'Cargando editor…',
         load_error: 'No se pudo cargar el editor.',
     },
+    ru: {
+        editor_name: 'Редактор кода',
+        menu_edit: 'Изменить в редакторе кода',
+        wrap: 'Перенос строк',
+        saved: 'Сохранено',
+        dirty: 'Несохранённые изменения',
+        shortcut: 'Ctrl+S — сохранить',
+        plain: 'Обычный текст',
+        language: 'Язык',
+        auto: 'Авто',
+        loading: 'Загрузка редактора…',
+        load_error: 'Не удалось загрузить модуль редактора.',
+    },
 }
 DICT.es = DICT['es-MX']
 
@@ -35,6 +48,7 @@ function resolveDict() {
         ? String(window.gameapLang).toLowerCase()
         : ''
     if (lang.startsWith('es')) return DICT['es-MX']
+    if (lang.startsWith('ru')) return DICT.ru
     return DICT.en
 }
 

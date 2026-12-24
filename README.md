@@ -38,7 +38,7 @@ extension point, without patching the panel.
 - **Light/dark theme** follows the panel (`html.dark` / `html.light`); dark
   uses one-dark, light uses the panel's `--gameap-*` tokens.
 - **Unsaved indicator** (●) and `Saved` marker in the bar.
-- **UI in English and Spanish** (follows the panel language; `en` / `es-MX`).
+- **UI in English, Spanish and Russian** (follows the panel language; `en` / `es-MX` / `ru`).
 
 ## How it plugs into the panel
 

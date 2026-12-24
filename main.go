@@ -12,7 +12,7 @@ import (
 // Overridden at build time by the Makefile from the root VERSION and
 // PLUGIN_ID files (-ldflags "-X main.version=... -X main.pluginID=...").
 var (
-	version  = "1.0.0"
+	version  = "1.0.1"
 	pluginID = "d5fnhgognq5ek"
 )
 
