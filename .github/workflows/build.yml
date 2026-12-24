@@ -28,6 +28,9 @@ jobs:
       - name: Fetch the panel SDK pinned by the Makefile
         run: make deps
 
+      - name: Install frontend dependencies
+        run: npm ci --prefix frontend --no-audit --no-fund
+
       - name: Test
         run: make test
 
