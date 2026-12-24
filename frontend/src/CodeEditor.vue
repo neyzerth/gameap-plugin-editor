@@ -2,37 +2,28 @@
   <div class="gpe-root">
     <div class="gpe-bar">
       <span class="gpe-file" :title="filePath || fileName">{{ fileName || filePath }}</span>
-      <GMenu class="gpe-langmenu">
-        <GMenuButton
-          class="gpe-langbtn"
-          :title="t('language')"
-          :aria-label="t('language')"
-        >
-          <span class="gpe-lang-label">{{ languageChoiceLabel }}</span>
-          <span class="gpe-lang-caret" aria-hidden="true">▾</span>
-        </GMenuButton>
-        <GMenuItems class="gpe-langitems">
-          <GMenuItem v-for="opt in languageOptions" :key="opt.id" v-slot="{ active, close }">
-            <a
-                class="gpe-langitem"
-                :class="{ 'is-active': active, 'is-selected': opt.id === languageChoice }"
-                href="#"
-                role="menuitem"
-                @click.prevent="selectLanguage(opt.id, close)"
-            >{{ opt.label }}</a>
-          </GMenuItem>
-        </GMenuItems>
-      </GMenu>
+      <GSelect
+        class="gpe-langselect"
+        :value="languageChoice"
+        :options="languageSelectOptions"
+        :placeholder="t('language')"
+        :clearable="false"
+        :aria-label="t('language')"
+        :title="t('language')"
+        @update:value="onLanguageUpdate"
+      />
       <span v-if="dirty" class="gpe-dirty" :title="t('dirty')">●</span>
       <span v-if="saved" class="gpe-saved">{{ t('saved') }}</span>
       <span class="gpe-spacer"></span>
-      <GButton
+      <span class="gpe-wraplabel">{{ t('wrap') }}</span>
+      <GSwitch
         class="gpe-toggle"
-        :color="wrap ? 'black' : 'white'"
+        :value="wrap"
         size="small"
-        :aria-pressed="wrap"
-        @click="toggleWrap"
-      >{{ t('wrap') }}</GButton>
+        :aria-label="t('wrap')"
+        :title="t('wrap')"
+        @update:value="onWrapUpdate"
+      />
       <span class="gpe-hint">{{ t('shortcut') }}</span>
     </div>
     <div class="gpe-body">
@@ -44,6 +35,8 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import GSelect from './ui/Select.vue'
+import { GSwitch } from '@gameap/ui'
 import { detectLanguage } from './detect.js'
 import { isLanguageId, languageLabel, languageOptionsList } from './labels.js'
 import { loadEditorModule } from './editorLoader.js'
@@ -94,6 +87,13 @@ const languageOptions = computed(() => [
   { id: AUTO, label: `${t('auto')} · ${autoLanguageLabel.value}` },
   ...languageOptionsList(),
 ])
+const languageSelectOptions = computed(() =>
+  languageOptions.value.map((o) => ({ label: o.label, value: o.id })),
+)
+
+function onLanguageUpdate(id) {
+  selectLanguage(id == null ? AUTO : id)
+}
 
 function readStoredLanguage() {
   try {
@@ -202,8 +202,8 @@ function onSaved() {
   saved.value = true
 }
 
-function toggleWrap() {
-  wrap.value = !wrap.value
+function onWrapUpdate(value) {
+  wrap.value = Boolean(value)
   if (editor) {
     editor.setLineWrapping(wrap.value)
   }

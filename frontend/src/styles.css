@@ -35,89 +35,35 @@
   color: var(--gameap-text, #111827);
 }
 
-.gpe-langmenu {
-  position: relative;
-  flex: 0 1 auto;
+.gpe-langselect {
+  flex: 0 1 190px;
+  min-width: 120px;
+  max-width: 220px;
+}
+
+.gpe-nselect {
+  width: 100%;
   min-width: 0;
 }
 
-.gpe-langbtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  max-width: 100%;
-  padding: 1px 7px;
-  border-radius: 999px;
+.gpe-input {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
   border: 1px solid var(--gameap-border, #e5e7eb);
-  background: transparent;
-  color: var(--gameap-text-muted, #6b7280);
+  border-radius: 6px;
+  background: var(--gameap-surface, #ffffff);
+  color: var(--gameap-text, #111827);
   font: inherit;
-  font-size: 11px;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.gpe-langbtn:hover {
-  border-color: var(--gameap-primary, #3b82f6);
-  color: var(--gameap-text, #111827);
-}
-
-.gpe-langbtn:focus-visible {
-  outline: 2px solid var(--gameap-primary, #3b82f6);
-  outline-offset: 1px;
-}
-
-.gpe-lang-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.gpe-lang-caret {
-  flex: none;
-  font-size: 9px;
-  opacity: 0.7;
-}
-
-.gpe-langitems {
-  position: absolute;
-  right: 0;
-  top: 100%;
-  z-index: 30;
-  margin-top: 4px;
-  min-width: 170px;
-  max-height: 280px;
-  overflow: auto;
-  padding: 4px;
-  border: 1px solid var(--gameap-border, #e5e7eb);
-  border-radius: 8px;
-  background: var(--gameap-surface-raised, var(--gameap-surface, #ffffff));
-  color: var(--gameap-text, #111827);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-}
-
-.gpe-langitem {
-  display: block;
-  padding: 5px 9px;
-  border-radius: 5px;
-  color: var(--gameap-text, #111827);
   font-size: 12px;
-  line-height: 1.4;
-  text-decoration: none;
+}
+
+.gpe-wraplabel {
+  flex: none;
+  color: var(--gameap-text-muted, #6b7280);
+  font-size: 12px;
   white-space: nowrap;
-  cursor: pointer;
-}
-
-.gpe-langitem:hover,
-.gpe-langitem.is-active {
-  background: var(--gameap-surface-hover, rgba(127, 127, 127, 0.14));
-}
-
-.gpe-langitem.is-selected {
-  color: var(--gameap-primary, #3b82f6);
-  font-weight: 600;
 }
 
 .gpe-dirty {
