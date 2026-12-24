@@ -1,0 +1,32 @@
+{
+  "name": "gameap-plugin-editor-frontend",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "check-config": "node scripts/check-config.mjs",
+    "build": "node scripts/check-config.mjs && vite build && node scripts/wrap-plugin.mjs && node scripts/check-bundle.mjs fileEditPlugin && vite build --config vite.editor.config.js",
+    "dev": "vite build --watch",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/lang-xml": "^6.1.0",
+    "@codemirror/lang-yaml": "^6.1.4",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.44.4",
+    "@gameap/plugin-sdk": "^0.3.2",
+    "codemirror": "^6.0.2",
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "vite": "^7.3.6"
+  }
+}

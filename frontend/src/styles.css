@@ -1,0 +1,187 @@
+/* Editor plugin styles. The panel injects plugin CSS globally, so every
+   selector is prefixed with .gpe- to stay out of the panel's own classes.
+   Colors come from the panel tokens (--gameap-*), which flip with html.dark. */
+.gpe-root {
+  display: flex;
+  flex-direction: column;
+  height: var(--gameap-plugin-editor-height, calc(100vh - 250px));
+  min-height: 280px;
+  border: 1px solid var(--gameap-border, #e5e7eb);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--gameap-surface, #ffffff);
+  color: var(--gameap-text, #111827);
+}
+
+.gpe-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--gameap-border, #e5e7eb);
+  background: var(--gameap-surface-raised, var(--gameap-surface, #f8fafc));
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.gpe-file {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--gameap-text, #111827);
+}
+
+.gpe-langmenu {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.gpe-langbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--gameap-border, #e5e7eb);
+  background: transparent;
+  color: var(--gameap-text-muted, #6b7280);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gpe-langbtn:hover {
+  border-color: var(--gameap-primary, #3b82f6);
+  color: var(--gameap-text, #111827);
+}
+
+.gpe-langbtn:focus-visible {
+  outline: 2px solid var(--gameap-primary, #3b82f6);
+  outline-offset: 1px;
+}
+
+.gpe-lang-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gpe-lang-caret {
+  flex: none;
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.gpe-langitems {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 30;
+  margin-top: 4px;
+  min-width: 170px;
+  max-height: 280px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--gameap-border, #e5e7eb);
+  border-radius: 8px;
+  background: var(--gameap-surface-raised, var(--gameap-surface, #ffffff));
+  color: var(--gameap-text, #111827);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.gpe-langitem {
+  display: block;
+  padding: 5px 9px;
+  border-radius: 5px;
+  color: var(--gameap-text, #111827);
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gpe-langitem:hover,
+.gpe-langitem.is-active {
+  background: var(--gameap-surface-hover, rgba(127, 127, 127, 0.14));
+}
+
+.gpe-langitem.is-selected {
+  color: var(--gameap-primary, #3b82f6);
+  font-weight: 600;
+}
+
+.gpe-dirty {
+  flex: none;
+  color: var(--gameap-warning, #f59e0b);
+  font-size: 10px;
+}
+
+.gpe-saved {
+  flex: none;
+  color: var(--gameap-success, #16a34a);
+  font-size: 11px;
+}
+
+.gpe-spacer {
+  flex: 1 1 auto;
+}
+
+.gpe-toggle {
+  flex: none;
+}
+
+.gpe-hint {
+  flex: none;
+  color: var(--gameap-text-muted, #6b7280);
+  font-size: 11px;
+}
+
+.gpe-body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.gpe-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gpe-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  color: var(--gameap-text-muted, #6b7280);
+  font-size: 13px;
+  background: var(--gameap-surface, #ffffff);
+}
+
+.gpe-editor .cm-editor {
+  height: 100%;
+}
+
+.gpe-editor .cm-scroller {
+  overflow: auto;
+}
+
+@media (max-width: 720px) {
+  .gpe-hint {
+    display: none;
+  }
+}
