@@ -1,7 +1,7 @@
 {
   "name": "gameap-plugin-editor-frontend",
   "private": true,
-  "version": "0.2.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "check-config": "node scripts/check-config.mjs",

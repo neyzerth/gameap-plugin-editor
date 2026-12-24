@@ -12,8 +12,8 @@ import (
 // Overridden at build time by the Makefile from the root VERSION and
 // PLUGIN_ID files (-ldflags "-X main.version=... -X main.pluginID=...").
 var (
-	version  = "0.1.0"
-	pluginID = "fileedit"
+	version  = "1.0.0"
+	pluginID = "d5fnhgognq5ek"
 )
 
 func main() {}

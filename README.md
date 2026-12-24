@@ -70,10 +70,10 @@ The plugin is minimal on purpose:
 - The bundle served in `/plugins.js` is small (~7 kB) and wrapped in a single
   IIFE with one top-level export (`fileEditPlugin`). CodeMirror itself
   (~852 kB, ~252 kB gzip) is served from the plugin's own route
-  `GET /api/plugins/fileedit/editor-module` (requires login) and imported the
+  `GET /api/plugins/d5fnhgognq5ek/editor-module` (requires login) and imported the
   first time a file is opened; the module is cached for the rest of the page
   lifetime. The wrap and build guards live in `frontend/scripts/`.
-- The plugin id is `fileedit`: it has to be a canonical base32 id, because the
+- The plugin id is `d5fnhgognq5ek` (its plugins.gameap.dev Store id): it has to be a canonical base32 id, because the
   panel normalizes `/api/plugins/<id>/…` with
   `CompactPluginID(ParsePluginID(id))` before matching routes (an id like
   `editor` normalizes to another string and the route answers 404).
@@ -99,9 +99,9 @@ validated on every frontend build (`frontend/scripts/check-config.mjs`):
   (`?v=<version>`).
 - `PLUGIN_ID` — canonical base32 plugin id. The Makefile bakes it into
   `GetInfo().Id` and Vite injects it into `PluginDefinition.id` and the
-  `/api/plugins/<id>/editor-module` route URL. The current development id is
-  `fileedit`; a Store listing assigns its own 13-character id that must replace
-  it before the first version upload.
+  `/api/plugins/<id>/editor-module` route URL. The id is the 13-character
+  Store id (`d5fnhgognq5ek`); keep `PLUGIN_ID` in sync with it before every
+  version upload.
 
 When bumping a release, update `VERSION` and `frontend/package.json` (e.g.
 `npm version 1.0.0 --no-git-tag-version` inside `frontend/`), then rebuild.

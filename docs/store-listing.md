@@ -125,15 +125,15 @@ Capturas (hasta 10, JPG/PNG/WebP ≤5 MB; tomar del panel real, no del harness):
 
 ## Antes de subir la primera versión
 
-- [ ] Crear el repositorio público en GitHub (p. ej. `neyzerth/gameap-plugin-editor`)
+- [x] Crear el repositorio público en GitHub (p. ej. `neyzerth/gameap-plugin-editor`)
       e inicializar git (+ commit inicial; `.deps/`, `dist/`, `node_modules/` ya
       están en `.gitignore`). Habilitar Actions si es un fork.
-- [ ] Crear cuenta en plugins.gameap.dev (correo verificado) y aceptar las
+- [x] Crear cuenta en plugins.gameap.dev (correo verificado) y aceptar las
       reglas de publicación (**Publish your plugin** → **Agree**).
-- [ ] **New Plugin** con los campos de arriba; subir el icono.
-- [ ] Copiar el **Plugin ID** (13 caracteres base32) que genera la Store y
-      escribirlo en `PLUGIN_ID` (reemplaza `fileedit`).
-- [ ] Subir `VERSION` a `1.0.0` y `frontend/package.json` a `1.0.0`
+- [x] **New Plugin** con los campos de arriba; subir el icono.
+- [x] Copiar el **Plugin ID** (13 caracteres base32) que genera la Store y
+      escribirlo en `PLUGIN_ID` (`d5fnhgognq5ek`, reemplaza al alias `fileedit`).
+- [x] Subir `VERSION` a `1.0.0` y `frontend/package.json` a `1.0.0`
       (`npm version 1.0.0 --no-git-tag-version` dentro de `frontend/`).
 - [ ] `make test && make build` — `check-config` valida el ID base32 canónico
       y la versión; `check-bundle` valida el wrap IIFE.
