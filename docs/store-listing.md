@@ -52,6 +52,8 @@ without patching the panel.
   logged-in user's permissions.
 - The UI is available in English and Spanish; the plugin code is MIT-licensed
   and built from source in the repository above.
+- Transparency: this plugin was developed with AI assistance (Hermes
+  Agent) and reviewed/tested by its author before release.
 ```
 
 ### Description (Russian — borrador)
@@ -86,6 +88,8 @@ GameAP на [CodeMirror 6](https://codemirror.net/) для конфигурац�
   правами текущего пользователя.
 - Интерфейс на английском и испанском языках; код плагина под лицензией MIT
   и собирается из исходников в репозитории выше.
+- Прозрачность: плагин разработан с помощью ИИ (Hermes Agent)
+  и проверен автором перед публикацией.
 ```
 
 ## Primera versión (dashboard)

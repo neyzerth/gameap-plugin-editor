@@ -4,6 +4,10 @@ A CodeMirror 6 editor for the GameAP file manager. It replaces the plain
 `<textarea>` for config and code files through the panel's `fileEditors`
 extension point, without patching the panel.
 
+> Transparency note: this plugin was developed with AI assistance
+> (Hermes Agent). The code was reviewed and tested by its author before
+> release; the source is published in this repository.
+
 ## Requirements
 
 - GameAP panel **v4.5.11 or newer** (the `fileEditors` plugin API).
